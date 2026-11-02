@@ -162,10 +162,17 @@ local in6 = BT:getInValue("in6")
 local in7 = BT:getInValue("in7")
 local in8 = BT:getInValue("in8")
 
+local props = BT:getProperties()
+
+-- out2 is only sent when its target value changes (the script runs every second via in6).
+local atelier_target = 0
 if as_bool(in7) then
-  BT:sendValue("out2", normalize_percent(in8, 0))
-else
-  BT:sendValue("out2", 0)
+  atelier_target = normalize_percent(in8, 0)
+end
+local atelier_last_sent = as_number(prop_get(props, "atelier_last_sent", -1), -1)
+if atelier_target ~= atelier_last_sent then
+  BT:sendValue("out2", atelier_target)
+  prop_set(props, "atelier_last_sent", atelier_target)
 end
 
 local manual_on = as_bool(in1)
@@ -175,7 +182,6 @@ local hour = clamp(math.floor(as_number(in4, 0) + 0.5), 0, 23)
 local minute = clamp(math.floor(as_number(in5, 0) + 0.5), 0, 59)
 local second = clamp(math.floor(as_number(in6, 0) + 0.5), 0, 59)
 
-local props = BT:getProperties()
 local bad_state = load_bad_state(props)
 
 local manual_on_rising = manual_on and (not bad_state.prev_manual_on)
