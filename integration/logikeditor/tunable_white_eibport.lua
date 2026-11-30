@@ -34,6 +34,8 @@ local CALC_INTERVAL_SECONDS = 5
 local DAY_SECONDS = 24 * 60 * 60
 local SEND_DELTA_KELVIN = 10
 local WEATHER_TRACK_STEP_KELVIN = 10
+-- While any room is in use (in5/in6/in11/in12) and the script is idle, the current value is re-sent this often
+local REFRESH_INTERVAL_SECONDS = 60
 
 local STATE_KEY_PREFIX = "tw_"
 
@@ -196,6 +198,7 @@ local function save_state(st, props)
   prop_set(props, "prev_sunrise_active", st.prev_sunrise_active)
   prop_set(props, "prev_sunset_active", st.prev_sunset_active)
   prop_set(props, "calc_accum_s", st.calc_accum_s)
+  prop_set(props, "refresh_accum_s", st.refresh_accum_s)
   prop_set(props, "weather_eff_day_k", st.weather_eff_day_k)
   prop_set(props, "day_phase", st.day_phase)
 end
@@ -225,6 +228,7 @@ local function load_state(props)
   st.prev_sunrise_active = as_bool(prop_get(props, "prev_sunrise_active", false))
   st.prev_sunset_active = as_bool(prop_get(props, "prev_sunset_active", false))
   st.calc_accum_s = as_number(prop_get(props, "calc_accum_s", 0), 0)
+  st.refresh_accum_s = math.max(0, as_number(prop_get(props, "refresh_accum_s", 0), 0))
   st.weather_eff_day_k = as_number(prop_get(props, "weather_eff_day_k", 0), 0)
   st.day_phase = tostring(prop_get(props, "day_phase", ""))
 
@@ -464,6 +468,14 @@ local presence_falling = presence_flur_falling or presence_wohn_falling or prese
 local presence_trigger = presence_flur_rising or presence_wohn_rising or presence_atelier_rising
 local bad_on_rising = bad_on and (not st.prev_bad_on)
 
+-- Any room in use; the refresh timer only runs while this is true
+local any_room_active = presence_flur or presence_wohn or presence_atelier or bad_on
+if not any_room_active then
+  st.refresh_accum_s = 0
+elseif tick_event then
+  st.refresh_accum_s = st.refresh_accum_s + CALC_INTERVAL_SECONDS
+end
+
 if sunrise_active and sunset_active then
   tw_log("Konflikt: Sonnenaufgang und Sonnenuntergang gleichzeitig aktiv, normale Ausgabe ausgesetzt")
   if bad_on_rising then
@@ -565,7 +577,14 @@ elseif st.mode == "idle" and auto_enabled and tick_event and (not presence_falli
   end
   st.last_k = target_idle_k
 
-  if should_send_delta(st.last_sent_k, target_idle_k) then
+  local refresh_due = any_room_active and st.refresh_accum_s >= REFRESH_INTERVAL_SECONDS
+  if refresh_due then
+    st.refresh_accum_s = 0
+    send_kelvin = target_idle_k
+    send_kelvin_flur = target_idle_k
+    force_send = true
+    tw_log("Idle Auffrischung (" .. st.day_phase .. "), zentral und Flur " .. tostring(target_idle_k) .. " K")
+  elseif should_send_delta(st.last_sent_k, target_idle_k) then
     send_kelvin = target_idle_k
     tw_log("Idle Tick (" .. st.day_phase .. "), zentral " .. tostring(target_idle_k) .. " K")
   end

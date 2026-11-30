@@ -1,0 +1,367 @@
+<device CanRestore="True" IndividualAddress="1.1.1" Project="Bohnapfelweg" type="gc16" version="2.1.1.0">
+  <groups>
+    <Group index="0" description="SZ Bett unten" />
+    <Group index="1" description="SZ Balken" />
+    <Group index="2" description="SZ Edison" />
+    <Group index="3" description="SZ Wand Fenster" />
+    <Group index="4" description="Kinderzimmer" />
+    <Group index="5" description="AT Balken" />
+    <Group index="6" description="AT Arbeitsplatz" />
+    <Group index="7" description="BadUnten" />
+    <Group index="8" description="BadDecke" />
+    <Group index="9" description="SZwandTüre" />
+    <Group index="10" description="Kueche Arbeitsplatte" />
+    <Group index="11" description="Vorratsraum" />
+    <Group index="12" />
+    <Group index="13" description="KücheSchrankLED-Stripe" />
+    <Group index="14" description="Bad Led Stripe" />
+    <Group index="15" />
+  </groups>
+  <devecgs>
+    <DevECG index="0" type="8" subtype="2" groupindex="5" short-address="6" long-address="1D748E" min-value="6" min-ctemp="3012" max-ctemp="6493" />
+    <DevECG index="1" type="6" subtype="0" groupindex="1" short-address="2" long-address="4AE61D" min-value="2" />
+    <DevECG index="2" type="6" subtype="0" groupindex="1" short-address="1" long-address="4AE61E" min-value="1" />
+    <DevECG index="3" type="4" subtype="0" groupindex="32" short-address="255" long-address="56A79D" min-value="255" />
+    <DevECG index="4" type="8" subtype="8" groupindex="0" short-address="0" long-address="68C9C5" min-value="0" />
+    <DevECG index="5" type="4" subtype="0" groupindex="3" short-address="23" long-address="7A25F3" min-value="23" />
+    <DevECG index="6" type="4" subtype="0" groupindex="9" short-address="5" long-address="E38121" min-value="5" />
+    <DevECG index="7" type="8" subtype="2" groupindex="6" short-address="7" long-address="729E17" min-value="7" min-ctemp="3012" max-ctemp="6493" />
+    <DevECG index="8" type="0" subtype="0" groupindex="32" short-address="255" long-address="1450C0" min-value="255" />
+    <DevECG index="9" type="8" subtype="2" groupindex="8" short-address="9" long-address="E4081C" min-value="9" min-ctemp="3012" max-ctemp="6493" />
+    <DevECG index="10" type="8" subtype="2" groupindex="10" short-address="10" long-address="0C7D01" min-value="10" min-ctemp="3012" max-ctemp="6493" />
+    <DevECG index="11" type="8" subtype="2" groupindex="10" short-address="11" long-address="74BCEA" min-value="11" min-ctemp="3012" max-ctemp="6493" />
+    <DevECG index="12" type="0" subtype="0" groupindex="16" short-address="12" long-address="29F4DC" min-value="12" />
+    <DevECG index="13" type="0" subtype="0" groupindex="11" short-address="13" long-address="29F4DD" min-value="13" />
+    <DevECG index="14" type="0" subtype="0" groupindex="32" short-address="255" long-address="13E1FC" min-value="255" />
+    <DevECG index="15" type="8" subtype="8" groupindex="13" short-address="15" long-address="5AE0AC" min-value="15" />
+    <DevECG index="16" type="4" subtype="0" groupindex="32" short-address="255" long-address="1AD1BF" min-value="255" />
+    <DevECG index="17" type="4" subtype="0" groupindex="32" short-address="255" long-address="C83BE4" min-value="255" />
+    <DevECG index="18" type="8" subtype="2" groupindex="14" short-address="18" long-address="BF2129" min-value="18" min-ctemp="3012" max-ctemp="6493" />
+    <DevECG index="19" type="4" subtype="0" groupindex="2" short-address="3" long-address="6A6EF0" min-value="3" />
+    <DevECG index="20" type="8" subtype="2" groupindex="32" short-address="255" long-address="A484BD" min-value="255" min-ctemp="3012" max-ctemp="6493" />
+    <DevECG index="21" type="8" subtype="2" groupindex="7" short-address="8" long-address="F579D8" min-value="8" min-ctemp="3012" max-ctemp="6493" />
+    <DevECG index="22" type="8" subtype="2" groupindex="32" short-address="255" long-address="73BD3B" min-value="255" min-ctemp="3012" max-ctemp="6493" />
+    <DevECG index="23" type="8" subtype="2" groupindex="4" short-address="4" long-address="6AE081" min-value="4" min-ctemp="3012" max-ctemp="6493" />
+    <DevECG index="24" type="8" subtype="2" groupindex="10" short-address="24" long-address="9D567C" min-value="24" min-ctemp="3012" max-ctemp="6493" />
+    <DevECG index="25" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="26" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="27" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="28" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="29" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="30" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="31" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="32" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="33" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="34" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="35" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="36" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="37" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="38" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="39" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="40" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="41" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="42" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="43" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="44" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="45" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="46" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="47" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="48" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="49" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="50" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="51" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="52" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="53" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="54" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="55" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="56" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="57" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="58" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="59" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="60" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="61" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="62" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+    <DevECG index="63" type="0" subtype="0" groupindex="255" short-address="255" long-address="FFFFFF" min-value="255" />
+  </devecgs>
+  <ecgs>
+    <ECG index="0" description="szBettunten" groupindex="0" short-address="4" flags="4" />
+    <ECG index="1" description="szBalkenFnst" groupindex="1" short-address="2" flags="4" />
+    <ECG index="2" description="szBalkenTre" groupindex="1" short-address="1" flags="4" />
+    <ECG index="3" description="szEdison" groupindex="2" short-address="19" flags="4" />
+    <ECG index="4" description="KiZi" groupindex="4" short-address="23" flags="4" />
+    <ECG index="5" description="SZwandTuereNeu" groupindex="9" short-address="6" flags="4" />
+    <ECG index="6" description="atBalken" groupindex="5" short-address="0" flags="4" />
+    <ECG index="7" description="atAP" groupindex="6" short-address="7" flags="4" />
+    <ECG index="8" description="BadUntenDecke" groupindex="7" short-address="21" flags="4" />
+    <ECG index="9" description="BadDecke" groupindex="8" short-address="9" flags="4" />
+    <ECG index="10" description="BadLEDStripe" groupindex="10" short-address="10" flags="3" />
+    <ECG index="11" description="KuecheLEDStripeArbeitsplatte" groupindex="10" short-address="11" flags="4" />
+    <ECG index="12" groupindex="255" short-address="12" flags="1" />
+    <ECG index="13" description="Vorratsraum C2" groupindex="11" short-address="13" flags="4" />
+    <ECG index="14" groupindex="255" short-address="255" flags="0" />
+    <ECG index="15" description="KücheSchrankLED-Stripe" groupindex="13" short-address="15" flags="4" />
+    <ECG index="16" groupindex="255" short-address="255" flags="0" />
+    <ECG index="17" description="KuechenBlock" groupindex="255" short-address="255" flags="0" />
+    <ECG index="18" description="BadOSchrankU" groupindex="14" short-address="18" flags="4" />
+    <ECG index="19" groupindex="255" short-address="255" flags="0" />
+    <ECG index="20" groupindex="255" short-address="255" flags="0" />
+    <ECG index="21" groupindex="255" short-address="255" flags="0" />
+    <ECG index="22" groupindex="255" short-address="255" flags="0" />
+    <ECG index="23" description="SZ-Wand-Fenster" groupindex="3" short-address="5" flags="4" />
+    <ECG index="24" description="KuecheArbeitsplatteDecke" groupindex="10" short-address="24" flags="4" />
+    <ECG index="25" groupindex="255" short-address="255" flags="0" />
+    <ECG index="26" groupindex="255" short-address="255" flags="0" />
+    <ECG index="27" groupindex="255" short-address="255" flags="0" />
+    <ECG index="28" groupindex="255" short-address="255" flags="0" />
+    <ECG index="29" groupindex="255" short-address="255" flags="0" />
+    <ECG index="30" groupindex="255" short-address="255" flags="0" />
+    <ECG index="31" groupindex="255" short-address="255" flags="0" />
+    <ECG index="32" groupindex="255" short-address="255" flags="0" />
+    <ECG index="33" groupindex="255" short-address="255" flags="0" />
+    <ECG index="34" groupindex="255" short-address="255" flags="0" />
+    <ECG index="35" groupindex="255" short-address="255" flags="0" />
+    <ECG index="36" groupindex="255" short-address="255" flags="0" />
+    <ECG index="37" groupindex="255" short-address="255" flags="0" />
+    <ECG index="38" groupindex="255" short-address="255" flags="0" />
+    <ECG index="39" groupindex="255" short-address="255" flags="0" />
+    <ECG index="40" groupindex="255" short-address="255" flags="0" />
+    <ECG index="41" groupindex="255" short-address="255" flags="0" />
+    <ECG index="42" groupindex="255" short-address="255" flags="0" />
+    <ECG index="43" groupindex="255" short-address="255" flags="0" />
+    <ECG index="44" groupindex="255" short-address="255" flags="0" />
+    <ECG index="45" groupindex="255" short-address="255" flags="0" />
+    <ECG index="46" groupindex="255" short-address="255" flags="0" />
+    <ECG index="47" groupindex="255" short-address="255" flags="0" />
+    <ECG index="48" groupindex="255" short-address="255" flags="0" />
+    <ECG index="49" groupindex="255" short-address="255" flags="0" />
+    <ECG index="50" groupindex="255" short-address="255" flags="0" />
+    <ECG index="51" groupindex="255" short-address="255" flags="0" />
+    <ECG index="52" groupindex="255" short-address="255" flags="0" />
+    <ECG index="53" groupindex="255" short-address="255" flags="0" />
+    <ECG index="54" groupindex="255" short-address="255" flags="0" />
+    <ECG index="55" groupindex="255" short-address="255" flags="0" />
+    <ECG index="56" groupindex="255" short-address="255" flags="0" />
+    <ECG index="57" groupindex="255" short-address="255" flags="0" />
+    <ECG index="58" groupindex="255" short-address="255" flags="0" />
+    <ECG index="59" groupindex="255" short-address="255" flags="0" />
+    <ECG index="60" groupindex="255" short-address="255" flags="0" />
+    <ECG index="61" groupindex="255" short-address="255" flags="0" />
+    <ECG index="62" groupindex="255" short-address="255" flags="0" />
+    <ECG index="63" groupindex="255" short-address="255" flags="0" />
+  </ecgs>
+  <scenes>
+    <Scene index="0" description="SZchillig" isDirty="True" fadeTime="0" knxScene="1">
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="0" value="65" setting="1" color-type="4" color="29;19;203;0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="2" value="0" setting="0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="3" value="0" setting="0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="1" value="0" setting="0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="9" value="0" setting="0" />
+    </Scene>
+    <Scene index="1" description="SZaus" isDirty="True" fadeTime="0" knxScene="2">
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="0" value="0" setting="0" color-type="4" color="29;19;203;0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="1" value="0" setting="0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="2" value="0" setting="0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="3" value="0" setting="0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="9" value="0" setting="0" />
+    </Scene>
+    <Scene index="2" description="SZhell" isDirty="True" fadeTime="0" knxScene="3">
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="0" value="100" setting="0" color-type="4" color="29;19;203;0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="1" value="90" setting="0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="3" value="95" setting="0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="2" value="95" setting="0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="9" value="90" setting="0" />
+    </Scene>
+    <Scene index="3" description="BadOan" isDirty="False" fadeTime="0" knxScene="4">
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="8" value="100" setting="0" color-type="2" color="3300" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="14" value="80" setting="0" color-type="2" color="3300" />
+    </Scene>
+    <Scene index="4" description="BadOaus" isDirty="False" fadeTime="0" knxScene="5" />
+    <Scene index="5" description="WZtv" isDirty="False" fadeTime="0" knxScene="6">
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="13" value="20" setting="0" color-type="8" color="7;0;253;100" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="10" value="30" setting="0" color-type="2" color="2563" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="15" value="40" setting="0" />
+    </Scene>
+    <Scene index="6" description="WZaus" isDirty="False" fadeTime="0" knxScene="7">
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="13" value="0" setting="0" color-type="8" color="5;0;255;107" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="10" value="0" setting="0" color-type="2" color="3000" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="15" value="0" setting="0" />
+    </Scene>
+    <Scene index="7" description="KuecheBlockAn" isDirty="False" fadeTime="0" knxScene="8">
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="15" value="100" setting="0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="10" value="100" setting="0" color-type="2" color="3000" />
+    </Scene>
+    <Scene index="8" description="ArbeitsplatteAn" isDirty="False" fadeTime="0" knxScene="9">
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="10" value="100" setting="0" color-type="2" color="6700" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="13" value="0" setting="0" color-type="8" color="5;0;255;107" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="15" value="0" setting="0" />
+    </Scene>
+    <Scene index="9" description="KuecheBlockAus" isDirty="False" fadeTime="0" knxScene="10">
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="15" value="0" setting="0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="13" value="0" setting="0" color-type="8" color="5;0;255;107" />
+    </Scene>
+    <Scene index="10" description="WZchillig" isDirty="False" fadeTime="0" knxScene="11">
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="13" value="45" setting="0" color-type="8" color="115;23;223;0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="15" value="65" setting="0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="10" value="60" setting="0" color-type="2" color="2066" />
+    </Scene>
+    <Scene index="11" description="ArbeitsplatteAus" isDirty="False" fadeTime="0" knxScene="12">
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="10" value="0" setting="0" color-type="2" color="3000" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="13" value="0" setting="0" color-type="8" color="5;0;255;107" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="15" value="0" setting="0" />
+    </Scene>
+    <Scene index="12" description="WZhell" isDirty="False" fadeTime="0" knxScene="13">
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="10" value="100" setting="0" color-type="2" color="2563" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="15" value="80" setting="0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="13" value="0" setting="0" color-type="8" color="5;0;255;107" />
+    </Scene>
+    <Scene index="13" description="WZtv" isDirty="False" fadeTime="0" knxScene="14">
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="13" value="25" setting="0" color-type="8" color="5;0;255;0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="15" value="40" setting="0" />
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="10" value="20" setting="0" color-type="2" color="1853" />
+    </Scene>
+    <Scene index="14" description="ROT" isDirty="False" fadeTime="0" knxScene="15">
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="13" value="100" setting="0" color-type="8" color="255;0;0;0" />
+    </Scene>
+    <Scene index="15" description="GRUEN" isDirty="False" fadeTime="0" knxScene="16">
+      <SceneItem itemtype="Dali.DcaApp.Group" itemindex="13" value="100" setting="0" color-type="8" color="46;255;0;0" />
+    </Scene>
+  </scenes>
+  <templates>
+    <Tpl index="0" mode="Disabled" isDirty="True" description="Unter Bett">
+      <Members>
+        <TplItem itemtype="Dali.DcaApp.Group" itemindex="0" />
+      </Members>
+      <Commands>
+        <TplCmd func="ColourRGB" value="38;37;126;0" fadeIn="CFadeIn90" time="01:00" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="15" fadeIn="VFadeIn200" time="01:00" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="4;0;255;0" fadeIn="CFadeIn90" time="05:00" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="30" fadeIn="VFadeIn200" time="05:00" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="0;242;255;0" fadeIn="CFadeIn90" time="06:00" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="30" fadeIn="VFadeIn200" time="06:00" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="0;255;200;0" fadeIn="CFadeIn90" time="06:30" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="35" fadeIn="VFadeIn200" time="06:30" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="42;229;109;0" fadeIn="CFadeIn90" time="07:00" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="50" fadeIn="VFadeIn200" time="07:00" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="47;222;31;0" fadeIn="CFadeIn90" time="07:30" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="70" fadeIn="VFadeIn200" time="07:30" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="26;255;5;0" fadeIn="CFadeIn90" time="08:00" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="100" fadeIn="VFadeIn200" time="08:00" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="180;255;5;0" fadeIn="CFadeIn90" time="19:30" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="226;255;5;0" fadeIn="CFadeIn90" time="20:00" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="255;199;5;0" fadeIn="CFadeIn90" time="20:30" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="255;133;5;0" fadeIn="CFadeIn90" time="21:00" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="80" fadeIn="VFadeIn200" time="21:15" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="255;85;23;0" fadeIn="CFadeIn90" time="21:30" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="255;23;69;0" fadeIn="CFadeIn90" time="21:45" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="70" fadeIn="VFadeIn200" time="22:00" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="255;23;171;0" fadeIn="CFadeIn90" time="22:00" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="60" fadeIn="VFadeIn200" time="22:15" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="185;23;255;0" fadeIn="CFadeIn90" time="22:15" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="50" fadeIn="VFadeIn200" time="22:30" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="140;0;255;0" fadeIn="CFadeIn90" time="22:30" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="35" fadeIn="VFadeIn200" time="22:45" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="94;2;255;0" fadeIn="CFadeIn90" time="22:45" weekdays="1111111" />
+        <TplCmd func="ColourRGB" value="9;2;255;0" fadeIn="CFadeIn90" time="23:00" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="15" fadeIn="VFadeIn200" time="23:15" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="10" fadeIn="VFadeIn200" time="23:30" weekdays="1111111" />
+      </Commands>
+    </Tpl>
+    <Tpl index="1" mode="Disabled" isDirty="True" description="ATBalkenMax">
+      <Members>
+        <TplItem itemtype="Dali.DcaApp.Group" itemindex="5" />
+      </Members>
+      <Commands />
+    </Tpl>
+    <Tpl index="2" mode="Enabled" isDirty="True" description="SZ Balken">
+      <Members>
+        <TplItem itemtype="Dali.DcaApp.Group" itemindex="1" />
+      </Members>
+      <Commands />
+    </Tpl>
+    <Tpl index="3" mode="Disabled" isDirty="True" description="SZ Edison">
+      <Members>
+        <TplItem itemtype="Dali.DcaApp.Group" itemindex="2" />
+      </Members>
+      <Commands>
+        <TplCmd func="SetMaxValue" value="60" fadeIn="VFadeIn200" time="07:00" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="80" fadeIn="VFadeIn200" time="08:00" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="85" fadeIn="VFadeIn200" time="08:30" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="65" fadeIn="VFadeIn200" time="07:30" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="80" fadeIn="VFadeIn200" time="19:30" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="75" fadeIn="VFadeIn200" time="20:30" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="65" fadeIn="VFadeIn200" time="21:45" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="62" fadeIn="VFadeIn200" time="22:15" weekdays="1111111" />
+      </Commands>
+    </Tpl>
+    <Tpl index="4" mode="Disabled" isDirty="True" description="SZ Wand">
+      <Members>
+        <TplItem itemtype="Dali.DcaApp.Group" itemindex="9" />
+      </Members>
+      <Commands>
+        <TplCmd func="SetMaxValue" value="67" fadeIn="VFadeIn200" time="21:15" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="60" fadeIn="VFadeIn200" time="07:00" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="80" fadeIn="VFadeIn200" time="08:00" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="85" fadeIn="VFadeIn200" time="08:30" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="65" fadeIn="VFadeIn200" time="07:30" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="80" fadeIn="VFadeIn200" time="19:30" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="75" fadeIn="VFadeIn200" time="20:30" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="65" fadeIn="VFadeIn200" time="21:45" weekdays="1111111" />
+      </Commands>
+    </Tpl>
+    <Tpl index="5" mode="Disabled" isDirty="True" description="BadOben">
+      <Members>
+        <TplItem itemtype="Dali.DcaApp.Group" itemindex="8" />
+        <TplItem itemtype="Dali.DcaApp.Group" itemindex="14" />
+      </Members>
+      <Commands />
+    </Tpl>
+    <Tpl index="6" mode="Enabled" isDirty="True" description="Vorratsraum">
+      <Members>
+        <TplItem itemtype="Dali.DcaApp.Group" itemindex="11" />
+      </Members>
+      <Commands>
+        <TplCmd func="SetMaxValue" value="60" fadeIn="VFadeIn0" time="23:00" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="40" fadeIn="VFadeIn0" time="00:00" weekdays="1111111" />
+        <TplCmd func="SetMaxValue" value="100" fadeIn="VFadeIn0" time="06:00" weekdays="1111111" />
+      </Commands>
+    </Tpl>
+    <Tpl index="7" mode="Enabled" isDirty="True" description="Ankleiderraum">
+      <Members>
+        <TplItem itemtype="Dali.DcaApp.Group" itemindex="12" />
+      </Members>
+      <Commands />
+    </Tpl>
+    <Tpl index="8" mode="Disabled" isDirty="True" description="KücheLEDStripe">
+      <Members />
+      <Commands />
+    </Tpl>
+    <Tpl index="9" mode="Disabled" isDirty="True" description="">
+      <Members />
+      <Commands />
+    </Tpl>
+    <Tpl index="10" mode="Enabled" isDirty="True" description="">
+      <Members />
+      <Commands />
+    </Tpl>
+    <Tpl index="11" mode="Enabled" isDirty="True" description="">
+      <Members />
+      <Commands />
+    </Tpl>
+    <Tpl index="12" mode="Enabled" isDirty="True" description="">
+      <Members />
+      <Commands />
+    </Tpl>
+    <Tpl index="13" mode="Enabled" isDirty="True" description="">
+      <Members />
+      <Commands />
+    </Tpl>
+    <Tpl index="14" mode="Enabled" isDirty="True" description="">
+      <Members />
+      <Commands />
+    </Tpl>
+    <Tpl index="15" mode="Enabled" isDirty="True" description="">
+      <Members />
+      <Commands />
+    </Tpl>
+  </templates>
+</device>

@@ -41,6 +41,17 @@ Bei jeder Einschaltflanke sendet das Skript den aktuell gültigen Kelvin-Wert er
 
 Wenn das Skript nach dem Sonnenaufgang deployed wird, bestimmt es Tag oder Nacht anhand des saisonalen Tageslichtfensters und nicht mehr anhand eines festen Fensters von 08:00 bis 18:00 Uhr. Dadurch startet der spätere Sonnenuntergang vom aktuellen Tageswert und springt nicht auf den Nachtwert. Ist ein Sonnenaufgangs- oder Sonnenuntergangs-Timer beim ersten Lauf bereits aktiv, wird dieser ebenfalls als aktive Rampe übernommen.
 
+**in12 – Präsenz im Atelier**
+Wird wie die Präsenz im Flur und im Wohnzimmer ausgewertet.
+
+## Auffrischung im Ruhezustand
+
+Solange keine Rampe läuft, wird der Kelvin-Wert nur bei einer Änderung von mindestens 10 K gesendet. Nachts ändert sich der Wert nicht mehr. Lampen, die danach per Szene oder Taster eingeschaltet werden, behalten deshalb ihre eigene Farbe.
+
+Darum sendet das Skript im Ruhezustand alle 60 Sekunden den aktuellen Wert erneut (`out1` und `out2`), sofern mindestens einer der Eingänge `in5`, `in6`, `in11` oder `in12` aktiv ist (ODER-Verknüpfung). Ist keiner aktiv, wird nichts gesendet. Die Auffrischung läuft nur bei eingeschalteter Automatik (`in7`) und nicht während einer Rampe. Das Intervall steht in `REFRESH_INTERVAL_SECONDS`.
+
+Das Skript kennt den Zustand der einzelnen Räume nicht. Der Befehl geht an die zentralen Adressen. Lampen, die aus sind, ignorieren ihn. Räume ohne Melder in diesem Skript (zum Beispiel Kinderzimmer) werden nur mit erreicht, wenn irgendwo anders eine Präsenz aktiv ist. Hue-Szenen mit bewusst anderer Farbe werden dabei überschrieben.
+
 ## Die Ausgänge
 
 - **out1:** Globale Farbtemperatur für Hue- und DALI-Lampen.
