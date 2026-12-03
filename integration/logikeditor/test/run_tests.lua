@@ -166,10 +166,35 @@ test("no refresh when no room is in use", function()
   eq(sim:count("out1"), 0, "sends")
 end)
 
-test("in7=1 (locked, active low) suppresses idle refresh", function()
-  local sim = warm_sim(NOON, { in6 = 1, in7 = 1 })
-  sim:run(600)
-  check(sim:count("out1") <= 1, "sends while locked: " .. sim:count("out1"))
+test("in7 ON locks and OFF releases; both state changes resend current Kelvin", function()
+  local sim = warm_sim(NOON, { in6 = 1, in7 = 0 })
+  sim.inputs.in7 = 1
+  sim:step()
+  eq(sim:count("out1"), 1, "lock out1 send")
+  eq(sim:count("out2"), 1, "lock out2 send")
+  eq(sim:values("out1")[1], 6300, "lock Kelvin")
+  sim.inputs.in7 = 0
+  sim:step()
+  eq(sim:count("out1"), 2, "release out1 send")
+  eq(sim:count("out2"), 2, "release out2 send")
+end)
+
+test("presence lock does not suppress idle weather color updates", function()
+  local sim = warm_sim(NOON, { in7 = 1 })
+  sim.inputs.in8 = "Rain"
+  sim:run(20)
+  check(sim:count("out1") > 0, "weather update sends while presence detectors are locked")
+  check(sim:values("out1")[#sim:values("out1")] < 6300,
+    "weather-adjusted Kelvin changes while locked")
+end)
+
+test("presence lock does not stop a sunset ramp", function()
+  local sim = warm_sim(NOON, { in7 = 1 })
+  sim.inputs.in2 = 1
+  sim:run(120)
+  check(sim:count("out1") > 1, "ramp sends while presence detectors are locked")
+  check(sim:values("out1")[#sim:values("out1")] < sim:values("out1")[1],
+    "sunset ramp changes Kelvin while locked")
 end)
 
 test("Atelier (in12) and Bad (in11) trigger sends", function()

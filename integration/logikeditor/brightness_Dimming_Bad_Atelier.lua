@@ -1,18 +1,20 @@
--- Evening and night brightness control for BadOben and Atelier lighting (DPT 5.001, percent)
+-- Evening and night brightness control for BadO (BadDimmLED) and Atelier lighting
+-- (atBalkenWandDimmwert); dim values use DPT 5.001.
 --
 -- Input mapping
--- in1: trigger Bad ein/aus (bool)
+-- in1: BadOeinAusLED (GA 1/5/4), Bad on/off trigger (bool)
 -- in2: Sollwertvorgabe Praesenzmelder Bad (percent)
 -- in3: month (1..12)
 -- in4: hour (0..23)
 -- in5: minute (0..59)
 -- in6: second (0..59)
--- in7: Atelier lighting on/off state (bool)
+-- in7: atBalkenWandEinAus (GA 1/6/15), Atelier wall/beam on/off state (bool)
 -- in8: fixed Atelier dim value for wall lights/beam (percent)
 --
 -- Output mapping
--- out1: Helligkeitsausgabe BadOben (percent, DPT 5.001)
--- out2: Atelier wall lights/beam dim value (percent, DPT 5.001)
+-- out1: BadDimmLED (GA 1/5/5), Bad dim value (percent, DPT 5.001)
+-- out2: atBalkenWandDimmwert (GA 1/6/16), Atelier wall/beam dim value
+--       (percent, DPT 5.001)
 
 local EVENING_START_HOUR = 21
 local EVENING_START_MIN = 30
@@ -27,7 +29,7 @@ local BAD_SEND_DELTA_PERCENT = 2.0
 local STATE_KEY_PREFIX = "bd_"
 
 local function bd_log(msg)
-  BT:log("BadOben Dimming: " .. tostring(msg))
+  BT:log("BadO / BadDimmLED: " .. tostring(msg))
 end
 
 local function clamp(v, lo, hi)

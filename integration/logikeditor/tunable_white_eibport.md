@@ -22,8 +22,8 @@ Wenn hier Bewegung erkannt wird, sendet das Skript sofort den aktuellen Kelvin-W
 **in6 – Präsenz im Wohnzimmer**
 Wenn hier Bewegung erkannt wird, sendet das Skript sofort den aktuellen Kelvin-Wert für den zentralen Ausgang.
 
-**in7 – Automatik ein/aus**
-Wenn die Automatik aktiv ist, folgt das Licht im Ruhezustand (keine Rampe aktiv) automatisch dem Tagesverlauf. Ist die Automatik aus, bleibt das Licht bei seinem letzten Wert.
+**in7 – Sperren_AT_FLUR_BAD_KiZi (GA 1/6/0)**
+Dieses Signal sperrt bzw. entsperrt die Präsenzmelder: `Ein` (1) sperrt, `Aus` (0) gibt frei. Es beeinflusst weder Sonnenaufgangs- noch Sonnenuntergangsrampen oder die automatische Tagesverlauf-Anpassung. Bei jeder Zustandsänderung sendet das Skript den aktuell gültigen Kelvin-Wert erneut über `out1` und `out2`; so wird insbesondere beim Aufheben der Sperre die Farbtemperatur synchronisiert.
 
 **in8 – Wetter-Signal**
 Dieser Eingang sagt dem Skript, wie das Wetter gerade ist (zum Beispiel "Clear" oder "Rain"). Bei klarem Wetter wird der Tages-Zielwert kälter (mehr Blauanteil). Bei Regen oder Gewitter wird der Tages-Zielwert wärmer.
@@ -48,7 +48,7 @@ Wird wie die Präsenz im Flur und im Wohnzimmer ausgewertet.
 
 Solange keine Rampe läuft, wird der Kelvin-Wert nur bei einer Änderung von mindestens 10 K gesendet. Nachts ändert sich der Wert nicht mehr. Lampen, die danach per Szene oder Taster eingeschaltet werden, behalten deshalb ihre eigene Farbe.
 
-Darum sendet das Skript im Ruhezustand alle 60 Sekunden den aktuellen Wert erneut (`out1` und `out2`), sofern mindestens einer der Eingänge `in5`, `in6`, `in11` oder `in12` aktiv ist (ODER-Verknüpfung). Ist keiner aktiv, wird nichts gesendet. Die Auffrischung läuft nur bei eingeschalteter Automatik (`in7`) und nicht während einer Rampe. Das Intervall steht in `REFRESH_INTERVAL_SECONDS`.
+Darum sendet das Skript im Ruhezustand alle 60 Sekunden den aktuellen Wert erneut (`out1` und `out2`), sofern mindestens einer der Eingänge `in5`, `in6`, `in11` oder `in12` aktiv ist (ODER-Verknüpfung). Ist keiner aktiv, wird nichts gesendet. Die Auffrischung läuft nicht während einer Rampe. Das Intervall steht in `REFRESH_INTERVAL_SECONDS`. Das Sperrsignal `in7` unterdrückt diese Aktualisierung nicht.
 
 Das Skript kennt den Zustand der einzelnen Räume nicht. Der Befehl geht an die zentralen Adressen. Lampen, die aus sind, ignorieren ihn. Räume ohne Melder in diesem Skript (zum Beispiel Kinderzimmer) werden nur mit erreicht, wenn irgendwo anders eine Präsenz aktiv ist. Hue-Szenen mit bewusst anderer Farbe werden dabei überschrieben.
 
@@ -71,7 +71,7 @@ Aus Stunde und Minute berechnet das Skript, wie hoch die "Sonne" gerade steht. A
 | in4 | Bestimmt die Dauer der Rampe |
 | in5 | Sendet sofort aktuellen Wert (Flur + zentral) |
 | in6 | Sendet sofort aktuellen Wert (zentral) |
-| in7 | Schaltet automatische Tagesverlauf-Anpassung an/aus |
+| in7 | Bei Sperrzustandsänderung aktuellen Kelvin-Wert erneut senden |
 | in8 | Verschiebt den Tages-Zielwert je nach Wetter |
 | in9 | Liefert die aktuelle Stunde |
 | in10 | Liefert die aktuelle Minute |

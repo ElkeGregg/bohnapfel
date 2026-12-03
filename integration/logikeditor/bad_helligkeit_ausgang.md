@@ -21,7 +21,7 @@ Die Werte werden normalisiert und auf gültige Bereiche begrenzt:
 
 ## 2. Ausgang
 
-- out1: Helligkeit für BadOben in Prozent (DPT 5.001)
+- out1: `BadDimmLED` (GA `1/5/5`) in Prozent (DPT 5.001)
 
 ## 3. Grundprinzip
 
