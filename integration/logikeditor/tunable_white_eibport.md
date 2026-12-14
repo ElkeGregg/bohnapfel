@@ -44,6 +44,11 @@ Wenn das Skript nach dem Sonnenaufgang deployed wird, bestimmt es Tag oder Nacht
 **in12 – Präsenz im Atelier**
 Wird wie die Präsenz im Flur und im Wohnzimmer ausgewertet.
 
+**in13 – Szenennummer (GA 0/0/1)**
+Wechselt die Szenennummer auf 6, 7, 8, 9, 10, 11 oder 12, sendet das Skript den aktuell gültigen Kelvin-Wert erneut über `out1`. Nur eine Änderung der Nummer löst aus; ein erneutes Telegramm mit derselben Szene sendet nichts. Andere Szenennummern, ungültige Werte und Lernbefehle (Wert ab 64) lösen nicht aus, merken sich aber die Nummer. Nach einem Deployment löst die erste empfangene Nummer nicht aus. `out2` bleibt unberührt. Die Liste steht in `SCENE_TRIGGER_NUMBERS`. Der Trigger funktioniert auch bei gleichzeitig aktiven `in1` und `in2`.
+
+Die Nummern werden so ausgewertet, wie sie am Eingang ankommen (Busformat 0 bis 63). Zeigt ETS die Szenen 1-basiert an, ist die Busnummer um 1 kleiner.
+
 ## Auffrischung im Ruhezustand
 
 Solange keine Rampe läuft, wird der Kelvin-Wert nur bei einer Änderung von mindestens 10 K gesendet. Nachts ändert sich der Wert nicht mehr. Lampen, die danach per Szene oder Taster eingeschaltet werden, behalten deshalb ihre eigene Farbe.
@@ -76,3 +81,4 @@ Aus Stunde und Minute berechnet das Skript, wie hoch die "Sonne" gerade steht. A
 | in9 | Liefert die aktuelle Stunde |
 | in10 | Liefert die aktuelle Minute |
 | in11 | Sendet bei Bad EIN den aktuellen Kelvin-Wert erneut über out1 |
+| in13 | Sendet bei Wechsel auf Szene 6 bis 12 den aktuellen Kelvin-Wert über out1 |

@@ -15,6 +15,8 @@
 -- in10: current minute of day (0-59)
 -- in11: BadOeinAusLED (GA 1/5/4, DPT 1.001)
 -- in12: Präsenz (GA 7/6/2), Atelier / STEINEL Wandschalter AT (1 bit)
+-- in13: Szenennummer (GA 0/0/1, Szene). A change to one of SCENE_TRIGGER_NUMBERS
+--       resends the current color temperature on out1.
 --
 -- Output mapping
 -- out1: FARBTEMPERATUR_DALI_ZENTRAL (GA 0/0/2) and
@@ -39,6 +41,9 @@ local SEND_DELTA_KELVIN = 10
 local WEATHER_TRACK_STEP_KELVIN = 10
 -- While any room is in use (in5/in6/in11/in12) and the script is idle, the current value is re-sent this often
 local REFRESH_INTERVAL_SECONDS = 60
+
+-- Scene numbers (as delivered on in13) whose activation resends the current value on out1
+local SCENE_TRIGGER_NUMBERS = { [6] = true, [7] = true, [8] = true, [9] = true, [10] = true, [11] = true, [12] = true }
 
 local STATE_KEY_PREFIX = "tw_"
 
@@ -102,6 +107,15 @@ local function should_send_delta(last_sent_k, next_k)
     return true
   end
   return math.abs(next_k - last_sent_k) >= SEND_DELTA_KELVIN
+end
+
+-- Scene number 0-63 from a scene value; nil if missing, invalid or out of range (e.g. learn commands)
+local function parse_scene_number(v)
+  local n = tonumber(v)
+  if n == nil or n ~= n or n < 0 or n >= 64 then
+    return nil
+  end
+  return math.floor(n)
 end
 
 local function normalize_weather_main(v, fallback)
@@ -197,6 +211,7 @@ local function save_state(st, props)
   prop_set(props, "prev_presence_atelier", st.prev_presence_atelier)
   prop_set(props, "prev_bad_on", st.prev_bad_on)
   prop_set(props, "prev_presence_unlocked", st.prev_presence_unlocked)
+  prop_set(props, "prev_scene", st.prev_scene)
   prop_set(props, "prev_second", st.prev_second)
   prop_set(props, "prev_sunrise_active", st.prev_sunrise_active)
   prop_set(props, "prev_sunset_active", st.prev_sunset_active)
@@ -229,6 +244,7 @@ local function load_state(props)
   st.prev_presence_unlocked = as_bool(
     prop_get(props, "prev_presence_unlocked", prop_get(props, "prev_auto_enabled", false))
   )
+  st.prev_scene = as_number(prop_get(props, "prev_scene", -1), -1)
   st.prev_second = as_number(prop_get(props, "prev_second", nil), nil)
   st.prev_sunrise_active = as_bool(prop_get(props, "prev_sunrise_active", false))
   st.prev_sunset_active = as_bool(prop_get(props, "prev_sunset_active", false))
@@ -397,6 +413,7 @@ local in9 = BT:getInValue("in9")
 local in10 = BT:getInValue("in10")
 local in11 = BT:getInValue("in11")
 local in12 = BT:getInValue("in12")
+local in13 = BT:getInValue("in13")
 
 local sunrise_active = as_bool(in1)
 local sunset_active = as_bool(in2)
@@ -473,6 +490,16 @@ local presence_trigger = presence_flur_rising or presence_wohn_rising or presenc
 local bad_on_rising = bad_on and (not st.prev_bad_on)
 local presence_lock_changed = (presence_unlocked ~= st.prev_presence_unlocked) and (not fresh_state)
 
+-- Only an actual change of the scene number counts, not a repeated telegram of the same scene
+local scene_number = parse_scene_number(in13)
+local scene_trigger = scene_number ~= nil
+  and scene_number ~= st.prev_scene
+  and SCENE_TRIGGER_NUMBERS[scene_number] == true
+  and (not fresh_state)
+if scene_number ~= nil then
+  st.prev_scene = scene_number
+end
+
 -- Any room in use; the refresh timer only runs while this is true
 local any_room_active = presence_flur or presence_wohn or presence_atelier or bad_on
 if not any_room_active then
@@ -500,6 +527,12 @@ if sunrise_active and sunset_active then
     st.last_sent_k = bad_kelvin
     BT:sendValue("out1", bad_kelvin)
     tw_log("Bad eingeschaltet, globaler Wert trotz Konflikt zwangsweise " .. tostring(bad_kelvin) .. " K gesendet")
+  elseif scene_trigger and not presence_lock_changed then
+    local scene_kelvin = current_kelvin_for_output(st)
+    st.last_k = scene_kelvin
+    st.last_sent_k = scene_kelvin
+    BT:sendValue("out1", scene_kelvin)
+    tw_log("Szene " .. tostring(scene_number) .. ", globaler Wert trotz Konflikt zwangsweise " .. tostring(scene_kelvin) .. " K gesendet")
   end
   st.prev_presence_flur = presence_flur
   st.prev_presence_wohn = presence_wohn
@@ -633,6 +666,13 @@ if bad_on_rising and not presence_lock_changed then
   tw_log("Bad eingeschaltet, globaler Wert " .. tostring(send_kelvin) .. " K zwangsweise gesendet")
 end
 
+if scene_trigger and not presence_lock_changed then
+  send_kelvin = current_kelvin_for_output(st)
+  st.last_k = send_kelvin
+  force_send = true
+  tw_log("Szene " .. tostring(scene_number) .. ", globaler Wert " .. tostring(send_kelvin) .. " K zwangsweise gesendet")
+end
+
 if presence_lock_changed then
   send_kelvin = current_kelvin_for_output(st)
   send_kelvin_flur = send_kelvin
@@ -641,7 +681,7 @@ if presence_lock_changed then
   tw_log("Sperrzustand geändert, zentraler und Flur-Wert " .. tostring(send_kelvin) .. " K gesendet")
 end
 
-if send_kelvin ~= nil and ((not presence_falling) or bad_on_rising or presence_lock_changed) then
+if send_kelvin ~= nil and ((not presence_falling) or bad_on_rising or scene_trigger or presence_lock_changed) then
   if force_send or should_send_delta(st.last_sent_k, send_kelvin) then
     BT:sendValue("out1", send_kelvin)
     st.last_sent_k = send_kelvin

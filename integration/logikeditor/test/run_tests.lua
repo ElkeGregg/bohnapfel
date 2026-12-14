@@ -218,6 +218,38 @@ test("conflict (in1 and in2 active) suppresses output except Bad rising", functi
   eq(sim:count("out1"), 1, "Bad rising sends during conflict")
 end)
 
+test("scene change to 6..12 (in13) resends current value on out1 only", function()
+  local sim = warm_sim(NOON)
+  sim.inputs.in13 = 1
+  sim:run(6)
+  eq(#sim.sent, 0, "sends for non-trigger scene 1")
+  for scene = 6, 12 do
+    sim.inputs.in13 = scene
+    sim:step()
+    eq(sim:count("out1"), 1, "out1 sends for scene " .. scene)
+    check_valid_kelvin(sim:values("out1")[1], "scene out1")
+    sim.sent = {}
+    sim:run(2)
+    eq(sim:count("out1"), 0, "resend without change, scene " .. scene)
+    sim.inputs.in13 = 1
+    sim:run(2)
+    sim.sent = {}
+  end
+  eq(#sim:values("out2"), 0, "out2 sends for scene")
+  sim.inputs.in13 = 13
+  sim:run(3)
+  eq(#sim.sent, 0, "sends for non-trigger scene 13")
+end)
+
+test("scene trigger also sends during conflict", function()
+  local sim = warm_sim(NOON, { in13 = 1 })
+  sim.inputs.in1, sim.inputs.in2 = 1, 1
+  sim:run(5)
+  sim.inputs.in13 = 7
+  sim:run(3)
+  eq(sim:count("out1"), 1, "scene sends during conflict")
+end)
+
 test("deployment (state wiped) while ramp is running stays sane", function()
   local sim = warm_sim(18 * 3600)
   sim:run(15 * 60, function(s) s.inputs.in2 = 1 end)
