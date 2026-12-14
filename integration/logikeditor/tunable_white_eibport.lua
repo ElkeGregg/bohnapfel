@@ -23,6 +23,10 @@
 --       Farbtemperatur_HUE_ZENTRAL (GA 0/0/3), absolute color temperature in Kelvin
 -- out2: Flur_Hue_Farbtemperatur (GA 1/0/2), absolute color temperature in Kelvin
 
+-- The whole script runs inside one function: the eibPort wraps this file in its own code and
+-- Lua allows only 200 local variables per function, so top-level locals here must stay out of that budget.
+local function tw_main()
+
 local RESEND_LAST_ON_PRESENCE_IDLE = true
 local PRESENCE_LOCK_ACTIVE_LOW = false
 
@@ -703,3 +707,7 @@ st.prev_sunset_active = sunset_active
 
 save_state(st, props)
 BT:saveProperties()
+
+end
+
+tw_main()
