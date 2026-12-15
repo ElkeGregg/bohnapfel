@@ -1,0 +1,4 @@
+.venv/
+__pycache__/
+scene-monitor.log
+bus-monitor-*.log
